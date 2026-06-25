@@ -24,95 +24,10 @@
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Floating AI Agent Avatar Button */
-#ai-agent-trigger {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(15, 15, 15, 0.8);
-  border: 2px solid var(--agent-primary);
-  box-shadow: var(--agent-glow), inset 0 0 10px rgba(0, 255, 204, 0.2);
-  z-index: 9999;
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-#ai-agent-trigger:hover {
-  transform: scale(1.1) rotate(10deg);
-  box-shadow: 0 0 25px rgba(0, 255, 204, 0.6), inset 0 0 15px rgba(0, 255, 204, 0.4);
-}
-
-/* Glowing Core inside Avatar */
-.ai-agent-orb {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0%, var(--agent-primary) 50%, var(--agent-secondary) 100%);
-  animation: pulse-glow 3s infinite ease-in-out;
-  position: relative;
-}
-
-.ai-agent-orb::before {
-  content: '';
-  position: absolute;
-  top: -6px;
-  left: -6px;
-  right: -6px;
-  bottom: -6px;
-  border-radius: 50%;
-  border: 1px solid rgba(0, 255, 204, 0.4);
-  animation: orbit-rotate 4s infinite linear;
-}
-
-/* Proactive Speech Bubble */
-#ai-agent-bubble {
-  position: fixed;
-  bottom: 96px;
-  right: 24px;
-  max-width: 280px;
-  padding: 14px 18px;
-  font-family: 'Britti Sans', sans-serif;
-  font-size: 14px;
-  line-height: 1.4;
-  border-left: 3px solid var(--agent-primary);
-  transform: translateY(20px);
-  opacity: 0;
-  pointer-events: none;
-  visibility: hidden;
-}
-
-#ai-agent-bubble.active {
-  transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
-  visibility: visible;
-}
-
-/* Speech bubble close button */
-#ai-agent-bubble .close-btn {
-  position: absolute;
-  top: 4px;
-  right: 6px;
-  background: none;
-  border: none;
-  color: rgba(255, 255, 255, 0.4);
-  cursor: pointer;
-  font-size: 10px;
-}
-#ai-agent-bubble .close-btn:hover {
-  color: #fff;
-}
-
 /* Chat Widget Panel */
 #ai-chat-panel {
   position: fixed;
-  bottom: 100px;
+  bottom: 24px;
   right: 24px;
   width: 360px;
   height: 480px;
@@ -132,6 +47,16 @@
   opacity: 1;
   pointer-events: auto;
   visibility: visible;
+}
+
+@media (max-width: 480px) {
+  #ai-chat-panel {
+    bottom: 0;
+    right: 0;
+    width: 100vw;
+    height: 80vh;
+    border-radius: 16px 16px 0 0;
+  }
 }
 
 /* Chat Header */
@@ -376,224 +301,6 @@
   background: #d500ff;
 }
 
-/* --- WEBGL SCENE CONTROLLER PANEL --- */
-#webgl-controller {
-  position: fixed;
-  top: 15%;
-  left: -280px; /* Hidden state */
-  width: 280px;
-  height: 65vh;
-  display: flex;
-  z-index: 9998;
-  border-top-right-radius: 12px;
-  border-bottom-right-radius: 12px;
-  border-left: none;
-  border-right: 1px solid rgba(0, 255, 204, 0.2);
-  box-shadow: 5px 0 25px rgba(0, 0, 0, 0.5);
-}
-
-#webgl-controller.active {
-  left: 0;
-}
-
-/* Interactive sliding tab */
-#webgl-controller-tab {
-  position: absolute;
-  top: 50px;
-  right: -36px;
-  width: 36px;
-  height: 120px;
-  background: rgba(15, 15, 15, 0.85);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 255, 204, 0.2);
-  border-left: none;
-  border-top-right-radius: 8px;
-  border-bottom-right-radius: 8px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  font-size: 11px;
-  font-family: 'Fira Code', monospace;
-  color: var(--agent-primary);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  transition: all 0.3s;
-}
-
-#webgl-controller-tab:hover {
-  color: #fff;
-  box-shadow: 3px 0 10px rgba(0, 255, 204, 0.3);
-}
-
-/* Inside Panel Content */
-.controller-content {
-  flex: 1;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  overflow-y: auto;
-}
-
-.controller-content h3 {
-  margin: 0;
-  font-size: 16px;
-  font-family: 'Britti Sans', sans-serif;
-  color: var(--agent-primary);
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  padding-bottom: 8px;
-}
-
-.control-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.control-group label {
-  font-size: 11px;
-  font-family: 'Fira Code', monospace;
-  color: rgba(255, 255, 255, 0.6);
-  display: flex;
-  justify-content: space-between;
-}
-
-.control-group label span.val {
-  color: var(--agent-primary);
-}
-
-/* Range Input styling */
-.control-group input[type="range"] {
-  -webkit-appearance: none;
-  width: 100%;
-  height: 4px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.1);
-  outline: none;
-}
-
-.control-group input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--agent-primary);
-  cursor: pointer;
-  box-shadow: 0 0 5px var(--agent-primary);
-}
-
-/* Color input and toggles */
-.control-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
-}
-
-.control-row input[type="color"] {
-  border: none;
-  background: none;
-  width: 32px;
-  height: 24px;
-  cursor: pointer;
-  outline: none;
-}
-
-/* Presets selector buttons */
-.presets-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.btn-preset {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  padding: 6px;
-  border-radius: 4px;
-  color: #fff;
-  font-size: 11px;
-  font-family: 'Fira Code', monospace;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-preset:hover, .btn-preset.active {
-  background: rgba(0, 255, 204, 0.1);
-  border-color: var(--agent-primary);
-  color: var(--agent-primary);
-}
-
-/* Performance Monitor */
-.perf-monitor {
-  margin-top: auto;
-  background: rgba(0, 0, 0, 0.3);
-  border-radius: 6px;
-  padding: 10px;
-  font-family: 'Fira Code', monospace;
-  font-size: 11px;
-  border: 1px dashed rgba(255,255,255,0.05);
-}
-
-.perf-monitor div {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 4px;
-}
-
-.perf-monitor div:last-child {
-  margin-bottom: 0;
-}
-
-/* Toggle switch styling */
-.switch {
-  position: relative;
-  display: inline-block;
-  width: 34px;
-  height: 20px;
-}
-
-.switch input { 
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.slider-switch {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(255,255,255,0.1);
-  transition: .4s;
-  border-radius: 34px;
-}
-
-.slider-switch:before {
-  position: absolute;
-  content: "";
-  height: 14px;
-  width: 14px;
-  left: 3px;
-  bottom: 3px;
-  background-color: white;
-  transition: .4s;
-  border-radius: 50%;
-}
-
-input:checked + .slider-switch {
-  background-color: var(--agent-primary);
-}
-
-input:checked + .slider-switch:before {
-  transform: translateX(14px);
-}
-
 /* --- RETRO CLI TERMINAL CONSOLE --- */
 #terminal-overlay {
   position: fixed;
@@ -704,7 +411,7 @@ input:checked + .slider-switch:before {
 }
 
 /* Floating Navigation Buttons in top header */
-#terminal-trigger-btn, #nav-graph-btn, #nav-book-btn {
+#terminal-trigger-btn, #nav-graph-btn, #nav-book-btn, #nav-chat-btn {
   margin-right: 12px;
   background: none;
   border: 1px solid rgba(255,255,255,0.15);
@@ -720,7 +427,7 @@ input:checked + .slider-switch:before {
   gap: 6px;
 }
 
-#terminal-trigger-btn:hover, #nav-graph-btn:hover {
+#terminal-trigger-btn:hover, #nav-graph-btn:hover, #nav-chat-btn:hover {
   border-color: var(--agent-primary);
   color: var(--agent-primary);
   box-shadow: 0 0 8px rgba(0, 255, 204, 0.3);

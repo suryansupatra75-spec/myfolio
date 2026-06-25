@@ -107,18 +107,7 @@ If someone asks for contact info, make sure to explicitly provide the phone numb
     wipe.id = 'eclipse-wipe';
     document.body.appendChild(wipe);
 
-    // 2. Floating AI Agent Avatar & bubble
-    const trigger = document.createElement('div');
-    trigger.id = 'ai-agent-trigger';
-    trigger.innerHTML = '<div class="ai-agent-orb"></div>';
-    trigger.title = "Chat with AI Co-pilot";
-    document.body.appendChild(trigger);
 
-    const bubble = document.createElement('div');
-    bubble.id = 'ai-agent-bubble';
-    bubble.className = 'glass-panel';
-    bubble.innerHTML = '<button class="close-btn">&times;</button><div class="bubble-text"></div>';
-    document.body.appendChild(bubble);
 
     // 3. AI Chat Panel
     const chatPanel = document.createElement('div');
@@ -164,62 +153,7 @@ If someone asks for contact info, make sure to explicitly provide the phone numb
     `;
     document.body.appendChild(chatPanel);
 
-    // 4. WebGL Scene Controller Panel
-    const controller = document.createElement('div');
-    controller.id = 'webgl-controller';
-    controller.className = 'glass-panel';
-    controller.innerHTML = `
-      <div id="webgl-controller-tab">Scene Control</div>
-      <div class="controller-content">
-        <h3>WebGL Scene Controls</h3>
-        
-        <div class="control-group">
-          <label>Fog Density: <span class="val" id="fog-density-val">0.002</span></label>
-          <input type="range" id="fog-density-slider" min="0" max="0.015" step="0.0005" value="0.002">
-        </div>
 
-        <div class="control-group">
-          <label>Rotational Speed: <span class="val" id="rot-speed-val">1.0x</span></label>
-          <input type="range" id="rot-speed-slider" min="0" max="4" step="0.1" value="1">
-        </div>
-
-        <div class="control-group">
-          <label>Fog Color</label>
-          <div class="control-row">
-            <span>Color Pick</span>
-            <input type="color" id="fog-color-picker" value="#0f0f0f">
-          </div>
-        </div>
-
-        <div class="control-group">
-          <label>Wireframe Mode</label>
-          <div class="control-row">
-            <span>Show Wireframe</span>
-            <label class="switch">
-              <input type="checkbox" id="wireframe-toggle">
-              <span class="slider-switch"></span>
-            </label>
-          </div>
-        </div>
-
-        <div class="control-group">
-          <label>Scene Presets</label>
-          <div class="presets-grid">
-            <button class="btn-preset active" data-preset="default">Default</button>
-            <button class="btn-preset" data-preset="neon">Cyber Neon</button>
-            <button class="btn-preset" data-preset="space">Deep Space</button>
-            <button class="btn-preset" data-preset="eclipse">Eclipse</button>
-          </div>
-        </div>
-
-        <div class="perf-monitor">
-          <div><span>Engine FPS</span><span id="perf-fps" style="color:var(--agent-primary)">60.0</span></div>
-          <div><span>Renderer</span><span style="color:rgba(255,255,255,0.5)">Three.js WebGL</span></div>
-          <div><span>Objects</span><span id="perf-meshes" style="color:rgba(255,255,255,0.5)">N/A</span></div>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(controller);
 
     // 5. Retro Terminal Console
     const terminal = document.createElement('div');
@@ -315,7 +249,7 @@ If someone asks for contact info, make sure to explicitly provide the phone numb
     `;
     document.body.appendChild(scheduler);
 
-    // 8. Inject buttons in header navigation bar (Graph and Book Meeting button)
+    // 8. Inject buttons in header navigation bar (Graph, Book, Console, Chat buttons)
     const desktopHeader = document.querySelector('#site-header__desktop');
     if (desktopHeader) {
       const ctaBtn = document.getElementById('site-header__cta');
@@ -340,6 +274,13 @@ If someone asks for contact info, make sure to explicitly provide the phone numb
         termBtn.innerHTML = '<span>Console</span>';
         termBtn.title = "Open developer console";
         ctaBtn.parentNode.insertBefore(termBtn, graphBtn);
+
+        // Create AI Chat Button
+        const chatBtn = document.createElement('button');
+        chatBtn.id = 'nav-chat-btn';
+        chatBtn.innerHTML = '<span>AI Chat</span>';
+        chatBtn.title = "Chat with AI Co-pilot";
+        ctaBtn.parentNode.insertBefore(chatBtn, termBtn);
       }
     }
 
@@ -373,6 +314,15 @@ If someone asks for contact info, make sure to explicitly provide the phone numb
         termMobileBtn.style.fontSize = '9px';
         termMobileBtn.innerHTML = '<span>CLI</span>';
         mobileCta.parentNode.insertBefore(termMobileBtn, graphMobileBtn);
+
+        // Mobile AI Chat Button
+        const chatMobileBtn = document.createElement('button');
+        chatMobileBtn.id = 'nav-chat-btn';
+        chatMobileBtn.style.padding = '3px 8px';
+        chatMobileBtn.style.marginRight = '8px';
+        chatMobileBtn.style.fontSize = '9px';
+        chatMobileBtn.innerHTML = '<span>Chat</span>';
+        mobileCta.parentNode.insertBefore(chatMobileBtn, termMobileBtn);
       }
     }
 
@@ -503,13 +453,7 @@ If someone asks for contact info, make sure to explicitly provide the phone numb
       }
     });
 
-    const closeBtn = document.querySelector('#ai-agent-bubble .close-btn');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        hideAgentBubble();
-      });
-    }
+
 
     resetInactivityTimer();
   }
@@ -543,24 +487,13 @@ If someone asks for contact info, make sure to explicitly provide the phone numb
 
   // --- FLOATING AGENT INTERACTION ---
   function triggerAgentComment(text) {
-    const bubble = document.getElementById('ai-agent-bubble');
-    if (!bubble) return;
-
     if (isAgentPanelOpen) {
       addChatMessage(text, 'agent');
-      return;
-    }
-
-    const textContainer = bubble.querySelector('.bubble-text');
-    if (textContainer) {
-      textContainer.textContent = text;
-      bubble.classList.add('active');
     }
   }
 
   function hideAgentBubble() {
-    const bubble = document.getElementById('ai-agent-bubble');
-    if (bubble) bubble.classList.remove('active');
+    // Bubble is removed
   }
 
   // --- CHAT LOGIC ---
@@ -717,183 +650,7 @@ If someone asks for contact info, make sure to explicitly provide the phone numb
     toggleConstellationModal(true);
   };
 
-  // --- WEBGL SCENE CONTROLLER LOGIC ---
-  function initWebGLController() {
-    const densityVal = document.getElementById('fog-density-val');
-    const densitySlider = document.getElementById('fog-density-slider');
-    const speedVal = document.getElementById('rot-speed-val');
-    const speedSlider = document.getElementById('rot-speed-slider');
-    const colorPicker = document.getElementById('fog-color-picker');
-    const wireframeToggle = document.getElementById('wireframe-toggle');
-    const presets = document.querySelectorAll('.presets-grid .btn-preset');
 
-    if (densitySlider) {
-      densitySlider.addEventListener('input', (e) => {
-        const val = parseFloat(e.target.value);
-        if (densityVal) densityVal.textContent = val.toFixed(4);
-        
-        if (window.properties && window.properties.scene) {
-          const scene = window.properties.scene;
-          if (scene.fog) {
-            scene.fog.density = val;
-          }
-        }
-      });
-    }
-
-    if (speedSlider) {
-      speedSlider.addEventListener('input', (e) => {
-        const val = parseFloat(e.target.value);
-        if (speedVal) speedVal.textContent = `${val.toFixed(1)}x`;
-        window._customRotSpeed = val;
-      });
-    }
-
-    if (colorPicker) {
-      colorPicker.addEventListener('input', (e) => {
-        const color = e.target.value;
-        if (window.properties && window.properties.scene && window.properties.renderer) {
-          const scene = window.properties.scene;
-          const renderer = window.properties.renderer;
-          
-          if (scene.fog) {
-            scene.fog.color.set(color);
-          }
-          renderer.setClearColor(color);
-        }
-      });
-    }
-
-    if (wireframeToggle) {
-      wireframeToggle.addEventListener('change', (e) => {
-        const check = e.target.checked;
-        if (window.properties && window.properties.scene) {
-          window.properties.scene.traverse((node) => {
-            if (node.isMesh && node.material) {
-              node.material.wireframe = check;
-            }
-          });
-        }
-      });
-    }
-
-    presets.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        presets.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        applyPreset(btn.dataset.preset);
-      });
-    });
-
-    function updateFpsMonitor() {
-      frameCount++;
-      const now = performance.now();
-      if (now >= lastFpsUpdateTime + 500) {
-        currentFps = (frameCount * 1000) / (now - lastFpsUpdateTime);
-        frameCount = 0;
-        lastFpsUpdateTime = now;
-        
-        const fpsEl = document.getElementById('perf-fps');
-        if (fpsEl) fpsEl.textContent = currentFps.toFixed(1);
-
-        const meshesEl = document.getElementById('perf-meshes');
-        if (meshesEl && window.properties && window.properties.scene) {
-          let count = 0;
-          window.properties.scene.traverse(node => {
-            if (node.isMesh) count++;
-          });
-          meshesEl.textContent = count;
-        }
-      }
-      requestAnimationFrame(updateFpsMonitor);
-    }
-    requestAnimationFrame(updateFpsMonitor);
-
-    setInterval(() => {
-      if (window.properties && window.properties.scene) {
-        const speed = window._customRotSpeed !== undefined ? window._customRotSpeed : 1.0;
-        if (speed !== 1.0) {
-          window.properties.scene.traverse((node) => {
-            if (node.isMesh || node.isGroup) {
-              node.rotation.y += 0.002 * (speed - 1.0);
-            }
-          });
-        }
-      }
-    }, 16);
-  }
-
-  function applyPreset(name) {
-    if (!window.properties || !window.properties.scene || !window.properties.renderer) return;
-    
-    const scene = window.properties.scene;
-    const renderer = window.properties.renderer;
-    const sliders = {
-      density: document.getElementById('fog-density-slider'),
-      speed: document.getElementById('rot-speed-slider'),
-      color: document.getElementById('fog-color-picker'),
-      wireframe: document.getElementById('wireframe-toggle')
-    };
-
-    let fogColor = '#0f0f0f';
-    let density = 0.002;
-    let speed = 1.0;
-    let wireframe = false;
-
-    switch (name) {
-      case 'neon':
-        fogColor = '#100520';
-        density = 0.004;
-        speed = 2.2;
-        wireframe = false;
-        break;
-      case 'space':
-        fogColor = '#020308';
-        density = 0.001;
-        speed = 0.5;
-        wireframe = false;
-        break;
-      case 'eclipse':
-        fogColor = '#000000';
-        density = 0.008;
-        speed = 1.5;
-        wireframe = true;
-        break;
-      case 'default':
-      default:
-        fogColor = '#0f0f0f';
-        density = 0.002;
-        speed = 1.0;
-        wireframe = false;
-        break;
-    }
-
-    if (scene.fog) {
-      scene.fog.color.set(fogColor);
-      scene.fog.density = density;
-    }
-    renderer.setClearColor(fogColor);
-    
-    window._customRotSpeed = speed;
-    scene.traverse((node) => {
-      if (node.isMesh && node.material) {
-        node.material.wireframe = wireframe;
-      }
-    });
-
-    if (sliders.density) {
-      sliders.density.value = density;
-      document.getElementById('fog-density-val').textContent = density.toFixed(4);
-    }
-    if (sliders.speed) {
-      sliders.speed.value = speed;
-      document.getElementById('rot-speed-val').textContent = `${speed.toFixed(1)}x`;
-    }
-    if (sliders.color) sliders.color.value = fogColor;
-    if (sliders.wireframe) sliders.wireframe.checked = wireframe;
-
-    updateChatTrackerStatus(`Applied WebGL preset: [${name.toUpperCase()}]`);
-  }
 
   // --- RETRO CLI TERMINAL CONSOLE ---
   let matrixInterval = null;
@@ -1637,12 +1394,12 @@ If someone asks for contact info, make sure to explicitly provide the phone numb
   function init() {
     injectDOMElements();
 
-    const agentTrigger = document.getElementById('ai-agent-trigger');
-    if (agentTrigger) {
-      agentTrigger.addEventListener('click', () => {
+    const chatBtns = document.querySelectorAll('#nav-chat-btn');
+    chatBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
         toggleAgentChatPanel();
       });
-    }
+    });
 
     const chatClose = document.getElementById('chat-close-btn');
     if (chatClose) {
@@ -1693,15 +1450,7 @@ If someone asks for contact info, make sure to explicitly provide the phone numb
       });
     }
 
-    const webglController = document.getElementById('webgl-controller');
-    const controllerTab = document.getElementById('webgl-controller-tab');
-    if (webglController && controllerTab) {
-      controllerTab.addEventListener('click', () => {
-        webglController.classList.toggle('active');
-        const active = webglController.classList.contains('active');
-        updateChatTrackerStatus(active ? 'Scene controller open' : 'Monitoring movements...');
-      });
-    }
+
 
     const termBtns = document.querySelectorAll('#terminal-trigger-btn');
     termBtns.forEach(btn => {
@@ -1785,7 +1534,6 @@ If someone asks for contact info, make sure to explicitly provide the phone numb
 
     // Initialize subsystems
     initUserTracker();
-    initWebGLController();
     initCLIConsole();
     initSkillConstellation();
     initScheduler();
