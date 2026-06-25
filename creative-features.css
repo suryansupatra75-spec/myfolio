@@ -1,0 +1,1275 @@
+/* --- CREATIVE FEATURES DESIGN SYSTEM --- */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap');
+
+:root {
+  --agent-primary: #00ffcc;
+  --agent-secondary: #bd00ff;
+  --agent-bg: rgba(15, 15, 15, 0.75);
+  --agent-border: rgba(255, 255, 255, 0.1);
+  --agent-text: #f8f7f2;
+  --agent-glow: 0 0 15px rgba(0, 255, 204, 0.3);
+  --terminal-green: #39ff14;
+}
+
+/* Common Glassmorphic Panel styling */
+.glass-panel {
+  background: var(--agent-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--agent-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+  color: var(--agent-text);
+  z-index: 10000;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Floating AI Agent Avatar Button */
+#ai-agent-trigger {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 15, 15, 0.8);
+  border: 2px solid var(--agent-primary);
+  box-shadow: var(--agent-glow), inset 0 0 10px rgba(0, 255, 204, 0.2);
+  z-index: 9999;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#ai-agent-trigger:hover {
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: 0 0 25px rgba(0, 255, 204, 0.6), inset 0 0 15px rgba(0, 255, 204, 0.4);
+}
+
+/* Glowing Core inside Avatar */
+.ai-agent-orb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, var(--agent-primary) 50%, var(--agent-secondary) 100%);
+  animation: pulse-glow 3s infinite ease-in-out;
+  position: relative;
+}
+
+.ai-agent-orb::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 255, 204, 0.4);
+  animation: orbit-rotate 4s infinite linear;
+}
+
+/* Proactive Speech Bubble */
+#ai-agent-bubble {
+  position: fixed;
+  bottom: 96px;
+  right: 24px;
+  max-width: 280px;
+  padding: 14px 18px;
+  font-family: 'Britti Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  border-left: 3px solid var(--agent-primary);
+  transform: translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+#ai-agent-bubble.active {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* Speech bubble close button */
+#ai-agent-bubble .close-btn {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  font-size: 10px;
+}
+#ai-agent-bubble .close-btn:hover {
+  color: #fff;
+}
+
+/* Chat Widget Panel */
+#ai-chat-panel {
+  position: fixed;
+  bottom: 100px;
+  right: 24px;
+  width: 360px;
+  height: 480px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: scale(0.9) translateY(30px);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  border: 1px solid rgba(0, 255, 204, 0.2);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 255, 204, 0.1);
+}
+
+#ai-chat-panel.active {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* Chat Header */
+.chat-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--agent-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(20, 20, 20, 0.5);
+}
+
+.chat-header .agent-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-header .status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--agent-primary);
+  box-shadow: 0 0 8px var(--agent-primary);
+  display: inline-block;
+}
+
+.chat-header .agent-name {
+  font-family: 'Britti Sans', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+.chat-header .agent-title {
+  font-size: 11px;
+  color: rgba(248, 247, 242, 0.5);
+  display: block;
+}
+
+.chat-header .header-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.chat-header button {
+  background: none;
+  border: none;
+  color: rgba(248, 247, 242, 0.6);
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 4px;
+}
+
+.chat-header button:hover {
+  color: #fff;
+}
+
+/* Chat Tracking Bar */
+.chat-tracking-bar {
+  background: rgba(0, 255, 204, 0.08);
+  border-bottom: 1px solid rgba(0, 255, 204, 0.15);
+  padding: 6px 12px;
+  font-size: 11px;
+  font-family: 'Fira Code', monospace;
+  color: var(--agent-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Messages area */
+.chat-messages {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+
+.chat-messages::-webkit-scrollbar {
+  width: 4px;
+}
+.chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 204, 0.3);
+}
+
+/* Message Bubbles */
+.chat-msg {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  font-family: 'Britti Sans', sans-serif;
+  word-wrap: break-word;
+}
+
+.chat-msg.agent {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom-left-radius: 1px;
+}
+
+.chat-msg.user {
+  align-self: flex-end;
+  background: rgba(0, 255, 204, 0.12);
+  border: 1px solid rgba(0, 255, 204, 0.2);
+  border-bottom-right-radius: 1px;
+  color: #fff;
+}
+
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 4px 8px;
+}
+.typing-indicator span {
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  animation: typing-bounce 1.4s infinite ease-in-out both;
+}
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+/* Chat Input */
+.chat-input-area {
+  padding: 12px 16px;
+  border-top: 1px solid var(--agent-border);
+  display: flex;
+  gap: 8px;
+  background: rgba(10, 10, 10, 0.4);
+}
+
+.chat-input-area input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--agent-border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.chat-input-area input:focus {
+  border-color: var(--agent-primary);
+  box-shadow: 0 0 5px rgba(0, 255, 204, 0.2);
+}
+
+.chat-input-area button {
+  background: var(--agent-primary);
+  border: none;
+  border-radius: 6px;
+  color: #000;
+  font-weight: 700;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.3s;
+}
+
+.chat-input-area button:hover {
+  background: #fff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Agent settings panel (key input) */
+.agent-settings-panel {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.agent-settings-panel.active {
+  transform: translateY(0);
+}
+
+.agent-settings-panel h4 {
+  margin: 0;
+  font-family: 'Britti Sans', sans-serif;
+  color: var(--agent-primary);
+  font-size: 15px;
+}
+
+.agent-settings-panel p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.agent-settings-panel input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--agent-border);
+  border-radius: 6px;
+  padding: 10px;
+  color: #fff;
+  font-size: 12px;
+  font-family: 'Fira Code', monospace;
+  outline: none;
+  width: 100%;
+}
+
+.agent-settings-panel input:focus {
+  border-color: var(--agent-secondary);
+}
+
+.agent-settings-panel .btn-save {
+  background: var(--agent-secondary);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 700;
+  padding: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.agent-settings-panel .btn-save:hover {
+  background: #d500ff;
+}
+
+/* --- WEBGL SCENE CONTROLLER PANEL --- */
+#webgl-controller {
+  position: fixed;
+  top: 15%;
+  left: -280px; /* Hidden state */
+  width: 280px;
+  height: 65vh;
+  display: flex;
+  z-index: 9998;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+  border-left: none;
+  border-right: 1px solid rgba(0, 255, 204, 0.2);
+  box-shadow: 5px 0 25px rgba(0, 0, 0, 0.5);
+}
+
+#webgl-controller.active {
+  left: 0;
+}
+
+/* Interactive sliding tab */
+#webgl-controller-tab {
+  position: absolute;
+  top: 50px;
+  right: -36px;
+  width: 36px;
+  height: 120px;
+  background: rgba(15, 15, 15, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 204, 0.2);
+  border-left: none;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 11px;
+  font-family: 'Fira Code', monospace;
+  color: var(--agent-primary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+
+#webgl-controller-tab:hover {
+  color: #fff;
+  box-shadow: 3px 0 10px rgba(0, 255, 204, 0.3);
+}
+
+/* Inside Panel Content */
+.controller-content {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.controller-content h3 {
+  margin: 0;
+  font-size: 16px;
+  font-family: 'Britti Sans', sans-serif;
+  color: var(--agent-primary);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 8px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-group label {
+  font-size: 11px;
+  font-family: 'Fira Code', monospace;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  justify-content: space-between;
+}
+
+.control-group label span.val {
+  color: var(--agent-primary);
+}
+
+/* Range Input styling */
+.control-group input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--agent-primary);
+  cursor: pointer;
+  box-shadow: 0 0 5px var(--agent-primary);
+}
+
+/* Color input and toggles */
+.control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.control-row input[type="color"] {
+  border: none;
+  background: none;
+  width: 32px;
+  height: 24px;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Presets selector buttons */
+.presets-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-preset {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 6px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 11px;
+  font-family: 'Fira Code', monospace;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-preset:hover, .btn-preset.active {
+  background: rgba(0, 255, 204, 0.1);
+  border-color: var(--agent-primary);
+  color: var(--agent-primary);
+}
+
+/* Performance Monitor */
+.perf-monitor {
+  margin-top: auto;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+  padding: 10px;
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  border: 1px dashed rgba(255,255,255,0.05);
+}
+
+.perf-monitor div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.perf-monitor div:last-child {
+  margin-bottom: 0;
+}
+
+/* Toggle switch styling */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider-switch {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255,255,255,0.1);
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider-switch:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider-switch {
+  background-color: var(--agent-primary);
+}
+
+input:checked + .slider-switch:before {
+  transform: translateX(14px);
+}
+
+/* --- RETRO CLI TERMINAL CONSOLE --- */
+#terminal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #0b0c0a;
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  color: var(--terminal-green);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
+
+#terminal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* Retro Scanlines */
+#terminal-overlay::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.04));
+  z-index: 10003;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+#terminal-overlay .terminal-glow {
+  text-shadow: 0 0 5px rgba(57, 255, 20, 0.6);
+}
+
+/* Close Button on terminal */
+.terminal-close {
+  position: absolute;
+  top: 24px;
+  right: 30px;
+  color: var(--terminal-green);
+  background: none;
+  border: 1px solid var(--terminal-green);
+  font-family: inherit;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 12px;
+  border-radius: 4px;
+  transition: all 0.3s;
+  z-index: 10005;
+}
+
+.terminal-close:hover {
+  background: var(--terminal-green);
+  color: #000;
+  box-shadow: 0 0 10px var(--terminal-green);
+}
+
+/* Output Area */
+.terminal-output {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  padding-right: 10px;
+}
+
+.terminal-output::-webkit-scrollbar {
+  width: 6px;
+}
+.terminal-output::-webkit-scrollbar-thumb {
+  background: var(--terminal-green);
+  opacity: 0.3;
+}
+
+/* Shell Input */
+.terminal-input-line {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  gap: 10px;
+}
+
+.terminal-prompt {
+  color: #fff;
+}
+
+.terminal-input-field {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--terminal-green);
+  font-family: inherit;
+  font-size: 15px;
+  text-shadow: 0 0 5px rgba(57, 255, 20, 0.6);
+}
+
+/* Floating Navigation Buttons in top header */
+#terminal-trigger-btn, #nav-graph-btn, #nav-book-btn {
+  margin-right: 12px;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  color: rgba(248, 247, 242, 0.7);
+  padding: 4px 10px;
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#terminal-trigger-btn:hover, #nav-graph-btn:hover {
+  border-color: var(--agent-primary);
+  color: var(--agent-primary);
+  box-shadow: 0 0 8px rgba(0, 255, 204, 0.3);
+}
+
+/* Special Glowing booking button in header to stand out */
+#nav-book-btn {
+  border-color: var(--agent-primary) !important;
+  color: var(--agent-primary) !important;
+  box-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+  font-weight: 700;
+}
+#nav-book-btn:hover {
+  background: var(--agent-primary) !important;
+  color: #000 !important;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.5) !important;
+}
+
+/* Falling Matrix code overlay container */
+#matrix-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10002;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+#matrix-canvas.active {
+  opacity: 0.35;
+}
+
+/* --- INTERACTIVE SKILL CONSTELLATION --- */
+#constellation-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10002;
+  background: rgba(10, 10, 10, 0.9);
+  backdrop-filter: blur(15px);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: all 0.4s ease;
+}
+
+#constellation-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+#constellation-canvas {
+  width: 100%;
+  flex: 1;
+  cursor: grab;
+}
+
+#constellation-canvas:active {
+  cursor: grabbing;
+}
+
+.constellation-header {
+  padding: 24px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.constellation-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-family: 'Britti Sans', sans-serif;
+  color: var(--agent-primary);
+  letter-spacing: 1px;
+}
+
+.constellation-close {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  border-radius: 4px;
+  padding: 6px 16px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s;
+}
+
+.constellation-close:hover {
+  border-color: var(--agent-primary);
+  color: var(--agent-primary);
+}
+
+/* Button to view constellation in Evernet or Everblade sections */
+.btn-constellation {
+  background: rgba(0, 255, 204, 0.05);
+  border: 1px solid rgba(0, 255, 204, 0.25);
+  color: var(--agent-primary);
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-constellation:hover {
+  background: var(--agent-primary);
+  color: #000;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+}
+
+/* --- ECLIPSE WIPE WIDGET --- */
+#eclipse-wipe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  border-radius: 50%;
+  transform: scale(0);
+  z-index: 100000;
+  pointer-events: none;
+}
+
+/* --- MEETING SCHEDULER WIDGET --- */
+#scheduler-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10002;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(25px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: all 0.4s ease;
+  padding: 20px;
+}
+
+#scheduler-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.scheduler-container {
+  width: 900px;
+  max-width: 100%;
+  height: 600px;
+  max-height: 90vh;
+  display: grid;
+  grid-template-columns: 1.2fr 1.3fr;
+  overflow: hidden;
+  border: 1px solid rgba(0, 255, 204, 0.2);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 255, 204, 0.1);
+}
+
+@media (max-width: 768px) {
+  .scheduler-container {
+    grid-template-columns: 1fr;
+    height: auto;
+    max-height: 95vh;
+    overflow-y: auto;
+  }
+}
+
+/* Left side: Calendar selection */
+.scheduler-calendar-side {
+  padding: 30px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: rgba(15, 15, 15, 0.6);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendar-header h3 {
+  margin: 0;
+  font-family: 'Britti Sans', sans-serif;
+  color: var(--agent-primary);
+  font-size: 18px;
+}
+
+.calendar-header button {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.calendar-header button:hover {
+  border-color: var(--agent-primary);
+  color: var(--agent-primary);
+}
+
+/* Calendar Grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  text-align: center;
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+}
+
+.calendar-weekday {
+  color: rgba(255,255,255,0.4);
+  font-weight: 700;
+  padding-bottom: 8px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.calendar-day.empty {
+  cursor: default;
+  pointer-events: none;
+}
+
+.calendar-day.disabled {
+  color: rgba(255,255,255,0.15);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.calendar-day:not(.disabled):not(.empty):hover {
+  background: rgba(0, 255, 204, 0.1);
+  border-color: rgba(0, 255, 204, 0.3);
+  color: var(--agent-primary);
+}
+
+.calendar-day.selected {
+  background: var(--agent-primary) !important;
+  color: #000 !important;
+  font-weight: 700;
+  box-shadow: 0 0 10px var(--agent-primary);
+}
+
+/* Time Slots */
+.time-slots-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.time-slots-container h4 {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  font-family: 'Britti Sans', sans-serif;
+}
+
+.time-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.btn-slot {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  color: #fff;
+  padding: 8px;
+  font-size: 11px;
+  font-family: 'Fira Code', monospace;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.btn-slot:hover {
+  border-color: var(--agent-secondary);
+  color: var(--agent-secondary);
+}
+
+.btn-slot.selected {
+  background: var(--agent-secondary) !important;
+  border-color: var(--agent-secondary) !important;
+  box-shadow: 0 0 10px var(--agent-secondary);
+  color: #fff !important;
+  font-weight: 700;
+}
+
+/* Right side: Input details */
+.scheduler-form-side {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(10, 10, 10, 0.5);
+  overflow-y: auto;
+}
+
+.scheduler-form-side h3 {
+  margin: 0 0 20px 0;
+  font-family: 'Britti Sans', sans-serif;
+  color: var(--agent-primary);
+  font-size: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: 10px;
+}
+
+.scheduler-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 11px;
+  font-family: 'Fira Code', monospace;
+  color: rgba(255,255,255,0.5);
+}
+
+.form-field input, .form-field select, .form-field textarea {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 10px;
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+  font-family: inherit;
+  transition: all 0.3s;
+}
+
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  border-color: var(--agent-primary);
+  box-shadow: 0 0 5px rgba(0, 255, 204, 0.2);
+}
+
+.booking-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn-booking {
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+  border: none;
+}
+
+.btn-booking.whatsapp {
+  background: #25d366;
+  color: #fff;
+}
+.btn-booking.whatsapp:hover {
+  background: #20ba5a;
+  box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+}
+
+.btn-booking.email {
+  background: var(--agent-primary);
+  color: #000;
+}
+.btn-booking.email:hover {
+  background: #fff;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+}
+
+/* Scheduler modal close */
+.scheduler-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  border-radius: 4px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s;
+}
+.scheduler-close:hover {
+  border-color: #ff0055;
+  color: #ff0055;
+}
+
+/* Custom CTA buttons in footer to open scheduler */
+.btn-schedule-cta {
+  background: var(--agent-primary);
+  color: #000 !important;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-family: 'Britti Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  box-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+}
+
+.btn-schedule-cta:hover {
+  background: #fff;
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Custom capsule button in footer beside Email */
+#home-join__buttons-sched {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 2.5em;
+  line-height: 2.6em;
+  padding: 0 1.5em;
+  color: #10201a !important; /* matching dark green */
+  border-radius: 2em;
+  overflow: hidden;
+  font-family: Feature Display, Georgia, serif;
+  font-size: 14px;
+}
+
+#home-join__buttons-sched:before {
+  position: absolute;
+  content: "";
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #f8f7f2; /* matching light cream-yellow background */
+  z-index: 0;
+  transition: background 0.3s;
+}
+
+#home-join__buttons-sched:hover:before {
+  background: var(--agent-primary); /* glow to cyan on hover! */
+}
+
+#home-join__buttons-sched a {
+  position: relative;
+  display: block;
+  height: 100%;
+  cursor: pointer;
+  color: inherit !important;
+  text-decoration: none;
+  z-index: 1;
+}
+
+#home-join__buttons-sched a span {
+  display: inline-block;
+  transition: transform 0.18s;
+  font-weight: 500;
+}
+
+#home-join__buttons-sched a:hover span {
+  transform: scale(1.03);
+}
+
+/* ANIMATIONS */
+@keyframes pulse-glow {
+  0% { transform: scale(1); box-shadow: 0 0 10px rgba(0, 255, 204, 0.5); }
+  50% { transform: scale(1.08); box-shadow: 0 0 20px rgba(189, 0, 255, 0.8), 0 0 30px rgba(0, 255, 204, 0.3); }
+  100% { transform: scale(1); box-shadow: 0 0 10px rgba(0, 255, 204, 0.5); }
+}
+
+@keyframes orbit-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes typing-bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+/* Clip wipe class */
+.eclipse-expanding {
+  animation: eclipse-in 0.8s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.eclipse-shrinking {
+  animation: eclipse-out 0.8s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes eclipse-in {
+  from {
+    transform: scale(0);
+    border-radius: 50%;
+  }
+  to {
+    transform: scale(3.5);
+    border-radius: 0%;
+  }
+}
+
+@keyframes eclipse-out {
+  from {
+    transform: scale(3.5);
+    border-radius: 0%;
+  }
+  to {
+    transform: scale(0);
+    border-radius: 50%;
+  }
+}
